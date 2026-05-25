@@ -1,0 +1,145 @@
+/* 全局重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #F0F7F0;
+    font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* 漫画图片容器 */
+.comic-wrapper {
+    position: relative;
+    max-width: 90%;
+    max-height: 90vh;
+}
+
+.comic-wrapper img {
+    max-width: 100%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(100, 140, 110, 0.15);
+}
+
+/* 右下角页码指示器 */
+.page-indicator {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: rgba(140, 201, 159, 0.85);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+/* 右侧控制栏 */
+.control-panel {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.control-btn {
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+    border: none;
+    border-radius: 50%;
+    background: #8CC99F;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(100, 140, 110, 0.2);
+}
+
+.control-btn:hover {
+    background: #6fb386;
+    transform: scale(1.08);
+}
+
+/* 菜单 & 返回按钮 */
+.menu-btn, .back-btn {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* 分页菜单 */
+.page-menu {
+    position: fixed;
+    top: 0;
+    right: -320px;
+    width: 320px;
+    height: 100vh;
+    background: #ffffff;
+    border-radius: 24px 0 0 24px;
+    box-shadow: -4px 0 16px rgba(100, 140, 110, 0.15);
+    transition: right 0.3s ease;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+}
+
+.page-menu.show {
+    right: 0;
+}
+
+.menu-header {
+    padding: 20px;
+    background: #8CC99F;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 24px 0 0 0;
+}
+
+.menu-header button {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.menu-pages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.menu-pages button {
+    padding: 12px 8px;
+    border: 1px solid #E8FFEE;
+    background: #fff;
+    cursor: pointer;
+    border-radius: 12px;
+    color: #3D5A45;
+    transition: 0.2s;
+}
+
+.menu-pages button:hover {
+    background: #F0F7F0;
+}
+
+.menu-pages button.active {
+    background: #8CC99F;
+    color: #fff;
+    border-color: #8CC99F;
+}
