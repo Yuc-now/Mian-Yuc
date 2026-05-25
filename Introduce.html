@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>偶像梦幻祭2 同人漫画画廊</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    background-color: #F0F7F0;
+    background-image: radial-gradient(#d9f9d9 1px, transparent 1px);
+    background-size: 30px 30px;
+    color: #3D5A45;
+    font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    line-height: 1.4;
+    min-height: 100vh;
+}
+
+/* 顶部横幅 */
+.banner {
+    width: 100%;
+    height: 340px;
+    background-image: url(../pic/ens.jpg);
+    background-size: 400px 150px;
+    background-position: center;
+    position: relative;
+}
+.banner::after {
+    content: "";
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(to top, #F0F7F0 0%, transparent 65%);
+}
+
+/* 布局容器 */
+.wrap {
+    max-width: 1600px;
+    margin: -100px auto 0;
+    padding: 0 24px 100px;
+    display: flex;
+    gap: 32px;
+    position: relative;
+    z-index: 2;
+}
+
+/* 左侧列表 */
+.left {
+    width: 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: 780px;
+    overflow-y: auto;
+    padding-right: 8px;
+}
+
+/* 左侧项目 - 豆绿色泡泡 */
+.item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    background: #FFFFFF;
+    border-radius: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    box-shadow: 0 6px 16px rgba(100, 140, 110, 0.1);
+}
+.item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(100, 140, 110, 0.15);
+}
+.item.active {
+    background: #E8FFEE;
+    border-color: #8CC99F;
+    box-shadow: 0 0 18px rgba(140, 201, 159, 0.25);
+}
+
+.item img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 18px;
+}
+.item .title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #3D5A45;
+}
+.item .info {
+    font-size: 13px;
+    color: #7A9985;
+}
+
+/* 右侧预览区 */
+
+.right {
+    flex: 1;
+    padding: 36px;
+    background: #FFFFFF80; /* 改为半透明白色，更贴合透明主题 */
+    backdrop-filter: blur(8px); /* 毛玻璃效果，增强质感 */
+    border-radius: 28px;
+    box-shadow: 0 10px 30px rgba(100, 140, 110, 0.08);
+    min-height: 780px;
+}
+/* 漫画展示区 */
+.comic-group {
+    display: none;
+    grid-template-columns: repeat(auto-fill, 280px); /* 固定列宽，保证统一 */
+    gap: 36px;
+    justify-content: center; /* 居中展示 */
+}
+.comic-group.active {
+    display: grid;
+    animation: fadeIn 0.4s ease;
+}
+
+/* ✅ 核心修复：漫画卡片 强制统一视觉大小 */
+.comic-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #3D5A45;
+    transition: 0.25s ease;
+    width: 280px; /* 强制固定宽度 */
+}
+.comic-card:hover {
+    transform: translateY(-6px);
+}
+
+/* 图片容器 - 透明底 + 强制统一尺寸 + 圆润边框 */
+.comic-img-container {
+    width: 280px;
+    height: 380px; /* 强制固定高度 */
+    border-radius: 24px;
+    background-color: transparent; /* 关键：容器背景设为透明 */
+    /* 移除原来的书本图标背景，避免干扰透明效果 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    /* 优化阴影：更柔和，贴合透明主题 */
+    box-shadow: 0 8px 20px rgba(100, 140, 110, 0.08);
+    /* 可选：加一层淡豆绿色描边，增强轮廓感 */
+    border: 1px solid #8CC99F20;
+}
+
+.comic-img-container img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* 只展示图片，不拉伸、不裁剪 */
+    /* 关键：如果图片本身是带白底的PNG/JPG，用CSS滤镜弱化白色背景 */
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.05)); /* 给图片加轻微阴影，突出轮廓 */
+}
+.comic-img-container img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* 只展示图片，不拉伸、不裁剪 */
+}
+
+.card-title {
+    margin-top: 16px;
+    font-size: 15px;
+    text-align: center;
+    font-weight: 500;
+    padding: 0 8px;
+}
+
+/* 动画 */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 滚动条美化 */
+.left::-webkit-scrollbar { width: 6px }
+.left::-webkit-scrollbar-track { background: #e6f1e6; border-radius: 10px }
+.left::-webkit-scrollbar-thumb {
+    background: #8CC99F;
+    border-radius: 10px;
+}
+
+/* 响应式适配 */
+@media (max-width: 1100px) {
+    .wrap { flex-direction: column; }
+    .left { width: 100%; max-height: 400px; }
+    .comic-group {
+        grid-template-columns: repeat(auto-fill, 240px);
+    }
+    .comic-card, .comic-img-container {
+        width: 240px;
+        height: 320px;
+    }
+}
+</style>
+</head>
+<body>
+<div class="banner"></div>
+<div class="wrap">
+    <div class="left" id="comicList"></div>
+    <div class="right" id="previewArea"></div>
+</div>
+
+<script>
+// 漫画数据
+const comicData = [
+    {
+        "id": "group1",
+        "title": "fine相关",
+        "cover": "../pic/11.jpg",
+        "comics": [
+            {"link": "qiren.html", "image": "../pic/qiren/u.jpg", "title": "被爱的零酱（五奇人本）涉和夏目篇"}
+        ]
+    },
+    {
+        "id": "group2",
+        "title": "Trickstar 日常小剧场",
+        "cover": "../pic/5.jpg",
+        "comics": []
+    },
+    {
+        "id": "group3",
+        "title": "Eden 日常小剧场",
+        "cover": "../pic/1.jpg",
+        "comics": []
+    },
+    {
+        "id": "group4",
+        "title": "Knights 日常小剧场",
+        "cover": "../pic/2.jpg",
+        "comics": []
+    },
+    {
+        "id": "group5",
+        "title": "Switch 日常小剧场",
+        "cover": "../pic/3.jpg",
+        "comics": []
+    },
+    {
+        "id": "group6",
+        "title": "流星队 日常小剧场",
+        "cover": "../pic/4.jpg",
+        "comics": []
+    },
+    {
+        "id": "group7",
+        "title": "Valkyrie 日常小剧场",
+        "cover": "../pic/10.jpg",
+        "comics": []
+    },
+    {
+        "id": "group8",
+        "title": "Alkaloid 日常小剧场",
+        "cover": "../pic/8.jpg",
+        "comics": []
+    },
+    {
+        "id": "group9",
+        "title": "2wink 日常小剧场",
+        "cover": "../pic/9.jpg",
+        "comics": []
+    },
+    {
+        "id": "group10",
+        "title": "红月 日常小剧场",
+        "cover": "../pic/6.jpg",
+        "comics": []
+    },
+    {
+        "id": "group11",
+        "title": "MaM 日常小剧场",
+        "cover": "../pic/12.jpg",
+        "comics": []
+    },
+    {
+        "id": "group12",
+        "title": "Crazy：B 日常小剧场",
+        "cover": "../pic/13.jpg",
+        "comics": []
+    },
+    {
+        "id": "group13",
+        "title": "Rabbits 日常小剧场",
+        "cover": "../pic/14.jpg",
+        "comics": []
+    },
+    {
+        "id": "group14",
+        "title": "Undead 日常小剧场",
+        "cover": "../pic/7.jpg",
+        "comics": []
+    },
+    {
+        "id": "group15",
+        "title": "其他篇",
+        "cover": "../pic/15.jpg",
+        "comics": []
+    }
+];
+
+function init() {
+    let listBox = document.getElementById("comicList");
+    let viewBox = document.getElementById("previewArea");
+
+    comicData.forEach((g, idx) => {
+        // 左侧列表
+        let item = document.createElement("div");
+        item.className = "item " + (idx===0?"active":"");
+        item.dataset.group = g.id;
+        item.innerHTML = `
+            <img src="${g.cover}">
+            <div class="text">
+                <div class="title">${g.title}</div>
+                <div class="info">共 ${g.comics.length} 篇</div>
+            </div>
+        `;
+        listBox.appendChild(item);
+
+        // 右侧漫画组
+        let groupDiv = document.createElement("div");
+        groupDiv.id = g.id;
+        groupDiv.className = "comic-group " + (idx===0?"active":"");
+
+        // 遍历漫画生成卡片（核心修改：增加统一容器）
+        g.comics.forEach(c => {
+            groupDiv.innerHTML += `
+                <a href="${c.link}" class="comic-card">
+                    <div class="comic-img-container">
+                        <img src="${c.image}" alt="${c.title}">
+                    </div>
+                    <div class="card-title">${c.title}</div>
+                </a>
+            `;
+        });
+        viewBox.appendChild(groupDiv);
+    });
+
+    // 切换事件
+    document.querySelectorAll(".item").forEach(el=>{
+        el.onclick = ()=>{
+            document.querySelectorAll(".item").forEach(i=>i.classList.remove("active"));
+            document.querySelectorAll(".comic-group").forEach(j=>j.classList.remove("active"));
+            el.classList.add("active");
+            document.getElementById(el.dataset.group).classList.add("active");
+        };
+    });
+}
+init();
+</script>
+</body>
+</html>

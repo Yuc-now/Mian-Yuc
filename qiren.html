@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>被爱的零酱（五奇人本）涉和夏目</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 漫画主图区域 -->
+    <div class="comic-wrapper">
+        <img id="comicImage" src="" alt="漫画页">
+        <div class="page-indicator" id="pageIndicator">1 / All</div>
+    </div>
+
+    <!-- 右侧控制栏（新增返回按钮） -->
+    <div class="control-panel">
+        <button class="control-btn" id="pageUp">↑</button>
+        <button class="control-btn menu-btn" id="menuBtn">All<br>菜单</button>
+        <button class="control-btn" id="pageDown">↓</button>
+        <!-- 新增返回主页面按钮 -->
+        <button class="control-btn back-btn" id="backBtn">←<br>返回主页面</button>
+    </div>
+
+    <!-- 分页菜单（默认隐藏） -->
+    <div class="page-menu" id="pageMenu">
+        <div class="menu-header">
+            <span>选择页码</span>
+            <button id="closeMenu">×</button>
+        </div>
+        <div class="menu-pages" id="menuPages"></div>
+    </div>
+
+    <script>
+        // ========== 配置你的漫画页路径 ==========
+        const comicPages = [
+            "../pic/qiren/u.jpg",
+            "../pic/qiren/u1.jpg",
+            "../pic/qiren/u2.jpg",
+            "../pic/qiren/u3.jpg",
+            "../pic/qiren/u4.jpg",
+            "../pic/qiren/u5.jpg",
+            "../pic/qiren/u6.jpg",
+            "../pic/qiren/u7.jpg"
+
+        ];
+
+        let currentPage = 0;
+        const totalPages = comicPages.length;
+
+        const comicImage = document.getElementById("comicImage");
+        const pageIndicator = document.getElementById("pageIndicator");
+        const pageUp = document.getElementById("pageUp");
+        const pageDown = document.getElementById("pageDown");
+        const menuBtn = document.getElementById("menuBtn");
+        const closeMenu = document.getElementById("closeMenu");
+        const pageMenu = document.getElementById("pageMenu");
+        const menuPages = document.getElementById("menuPages");
+        // 获取返回按钮
+        const backBtn = document.getElementById("backBtn");
+
+        // 初始化显示第一页
+        function init() {
+            updateComic();
+            createPageMenu();
+        }
+
+        // 更新漫画和页码指示器
+        function updateComic() {
+            comicImage.src = comicPages[currentPage];
+            pageIndicator.textContent = `${currentPage + 1} / ${totalPages}`;
+        }
+
+        // 上一页
+        function goPrev() {
+            if (currentPage > 0) {
+                currentPage--;
+                updateComic();
+            }
+        }
+
+        // 下一页
+        function goNext() {
+            if (currentPage < totalPages - 1) {
+                currentPage++;
+                updateComic();
+            }
+        }
+
+        // 跳转到指定页
+        function goToPage(index) {
+            currentPage = index;
+            updateComic();
+            pageMenu.classList.remove("show");
+        }
+
+        // 新增：返回主页面函数
+        function goToMainPage() {
+            window.location.href = "introduce.html";
+        }
+
+        // 生成分页菜单按钮
+        function createPageMenu() {
+            menuPages.innerHTML = "";
+            for (let i = 0; i < totalPages; i++) {
+                const btn = document.createElement("button");
+                btn.textContent = i + 1;
+                btn.onclick = () => goToPage(i);
+                if (i === currentPage) btn.classList.add("active");
+                menuPages.appendChild(btn);
+            }
+        }
+
+        // 监听键盘方向键
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowUp" || e.key === "ArrowLeft") goPrev();
+            if (e.key === "ArrowDown" || e.key === "ArrowRight") goNext();
+        });
+
+        // 绑定按钮事件
+        pageUp.addEventListener("click", goPrev);
+        pageDown.addEventListener("click", goNext);
+        menuBtn.addEventListener("click", () => pageMenu.classList.add("show"));
+        closeMenu.addEventListener("click", () => pageMenu.classList.remove("show"));
+        // 绑定返回按钮事件
+        backBtn.addEventListener("click", goToMainPage);
+
+        window.onload = init;
+    </script>
+</body>
+</html>
